@@ -1,0 +1,74 @@
+/* ---------- basic setup ---------- */
+:root {
+  --bg: #fbf8f3;
+  --alt: #f1ece3;
+  --text: #25221f;
+  --muted: #6b645c;
+  --accent: #d9542b;   /* change this one colour to change the whole theme */
+  --card: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+a { color: var(--accent); }
+section { padding: 70px 8%; }
+.alt { background: var(--alt); }
+.title { font-size: 28px; margin-bottom: 24px; border-left: 5px solid var(--accent); padding-left: 12px; }
+.space { margin-top: 40px; }
+
+/* ---------- navbar ---------- */
+.nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 8%; background: var(--bg); border-bottom: 1px solid #e3dccf; }
+.logo { font-weight: 700; font-size: 20px; text-decoration: none; color: var(--text); }
+.nav nav a { margin-left: 22px; text-decoration: none; color: var(--text); font-size: 15px; }
+.nav nav a:hover { color: var(--accent); }
+.menu-btn { display: none; background: none; border: none; font-size: 26px; cursor: pointer; }
+
+/* ---------- hero ---------- */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 85vh; }
+.hero-text { flex: 1; }
+.small { color: var(--muted); }
+.hero h1 { font-size: 46px; }
+.hero h2 { font-size: 20px; color: var(--accent); margin: 6px 0 14px; font-weight: 600; }
+.hero-text p { max-width: 480px; margin-bottom: 22px; }
+.photo { width: 280px; height: 280px; object-fit: cover; border-radius: 50%; border: 6px solid var(--accent); }
+
+.btn { display: inline-block; padding: 10px 22px; background: var(--accent); color: #fff; text-decoration: none;
+  border-radius: 6px; border: 2px solid var(--accent); margin: 0 8px 8px 0; }
+.btn.outline { background: transparent; color: var(--accent); }
+.btn:hover { opacity: 0.85; }
+
+/* ---------- about ---------- */
+.about-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+.info { list-style: none; background: var(--card); padding: 20px; border-radius: 8px; border: 1px solid #e3dccf; }
+.info li { padding: 6px 0; }
+
+/* ---------- education ---------- */
+.timeline .item { background: var(--card); padding: 18px 20px; border-radius: 8px; border-left: 4px solid var(--accent); margin-bottom: 16px; }
+.item span { color: var(--muted); font-size: 14px; }
+
+/* ---------- skills ---------- */
+.chips span { display: inline-block; background: var(--card); border: 1px solid #ddd3c3; padding: 7px 16px; border-radius: 20px; margin: 0 8px 10px 0; font-size: 15px; }
+
+/* ---------- projects ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--card); padding: 22px; border-radius: 8px; border: 1px solid #e3dccf; display: flex; flex-direction: column; gap: 8px; }
+.card:hover { transform: translateY(-4px); transition: 0.2s; }
+.card small { color: var(--muted); }
+.card a { margin-top: auto; font-weight: 600; text-decoration: none; }
+
+/* ---------- contact + footer ---------- */
+.links { margin-top: 16px; }
+footer { text-align: center; padding: 20px; background: var(--text); color: #ddd; font-size: 14px; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 768px) {
+  .menu-btn { display: block; }
+  #menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); flex-direction: column; padding: 10px 8%; border-bottom: 1px solid #e3dccf; }
+  #menu.open { display: flex; }
+  .nav nav a { margin: 10px 0; }
+  .hero { flex-direction: column-reverse; text-align: center; padding-top: 40px; }
+  .hero h1 { font-size: 36px; }
+  .photo { width: 210px; height: 210px; }
+  .about-grid { grid-template-columns: 1fr; }
+}
